@@ -1,0 +1,43 @@
+\section{Normalisation}
+\subsection*{Ex7}
+The data is not in First Normal Form. This is because there exist duplicated records and repeated attributes, such as leader, lecturer1, lecturer2 and coursework1, coursework2, coursework3. Multiple students and faculties also appear mutiples time within the database with different module and lecturer respectively.
+
+New relations:
+\begin{itemize}
+    \item Students(student firstname, student surname, student id, student email, year, address, contact number)
+    \item Module(module id, module name, leader)
+    \item Enrollment(student id, module id, exam mark)
+    \item ModuleLecturer(module id, lecturer\_email)
+    \item Coursework(student id, module id, coursework\_number, coursework\_mark)
+    \item Faculty(faculty, building, room, capacity, lecturer\_email, lecturer\_firstname, lecturer\_surname)
+\end{itemize}
+To convert data to First Normal Form with minimal changes, we will first need to remove repeating groups; this could be done by creating new databases/relations. For example, move the two attributes lecturer1 and lecturer2 into a new relation such as ModuleLecturer(module id, lecturer\_email) and move the attribute leader into a new relation Module(module id, module name, leader). Moreover, the three attributes coursework1, coursework 2 and coursework3 can be put into a new relation like Coursework(student id, module id, coursework\_number, coursework\_mark). The data should also remove all duplicated records. By making these changes, the data structure will become atomic and repeating attributes can be removed, satisfying all the requirements for reaching the First Normal Form.
+
+\subsection*{Ex8}
+Partial-key dependencies:
+\begin{itemize}
+    \item faculty - depends only on {building, room, lecturer\_email}
+    \item capacity - depends only on {building, room, lecturer\_email}
+    \item lecturer\_firstname - depends only on the lecturer\_email
+    \item lecturer\_surname - depends only on the lecturer\_email
+\end{itemize}
+New relations:
+\begin{itemize}
+    \item Lecturer(lecturer\_email, lecturer\_firstname, lecturer\_surname)
+    \item Room(building, room, capacity, faculty, lecturer\_email)
+\end{itemize}
+Types and Keys:
+\begin{itemize}
+    \item lecturer\_email - VARCHAR, PRIMARY KEY
+    \item lecturer\_firstname - CHAR
+    \item lecturer\_surname - CHAR
+    \item building - CHAR, PRIMARY KEY(COMPOSITE KEY)
+    \item room - CHAR, PRIMARY KEY(COMPOSITE KEY)
+    \item capacity - INTEGER
+    \item faculty - CHAR 
+    \item lecturer\_email - TEXT, FOREIGN KEY, PRIMARY KEY(COMPOSITE KEY)
+\end{itemize}
+The original Faculty table has a composite key {building, room, lecturer\_email}. However, the attributes lecturer\_firstname and lecturer\_surname are only depended on the lecturer\_email and the others attributes capacity and faculty are depended on {building, room, lecturer\_email}. There exist partial dependencies and therefore Second Normal Form is not met yet. In order to achieve Second Normal Form, two new relations Lecturer and Room were created to maintain the relationship between rooms and lecturers. In each table, all non-key attributes now fully depend on the primary key/ composite key. This decomposition ensures that there were no partial-key dependencies remain in the data and the data is already in First Normal Form, allowing the data to reach Second Normal Form.
+
+\subsection*{Ex9}
+All of the new relations are already in Third Normal Form since they are all proven to be in the Second Normal Form and there are no non-key attribute depends on another non-key attribute (no non-key dependency), therefore no further decomposition is required. 

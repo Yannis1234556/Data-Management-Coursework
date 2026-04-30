@@ -1,0 +1,122 @@
+\section{Querying}
+\subsection*{Ex13}
+\texttt{SELECT Students.student\_id, Students.student\_firstname, Students.student\_surname, AVG(Enrollment.exam\_mark) AS average\_exam\_mark}
+
+\texttt{FROM Students}
+
+\texttt{JOIN Enrollment}
+
+\texttt{ON Students.student\_id = Enrollment.student\_id}
+
+\texttt{JOIN Module}
+
+\texttt{ON Enrollment.module\_id = Module.module\_id}
+
+\texttt{WHERE Students.year = 1}
+
+\texttt{AND Module.module\_id LIKE 'COMP%'
+}
+
+\texttt{GROUP BY Students.student\_id, Students.student\_firstname, Students.student\_surname}
+
+\texttt{ORDER BY average\_exam\_mark DESC;}
+
+\subsection*{Ex14}
+\texttt{SELECT ma.module\_id, ma.leader\_name, ma.faculty, ma.avg\_mark}
+
+\texttt{FROM (}
+
+\texttt{SELECT Module.module\_id, Lecturer.lecturer\_firstname || ' ' || Lecturer.lecturer\_surname AS leader\_name, Room.faculty, AVG(Enrollment.exam\_mark + IFNULL(cw.total\_coursework\_mark, 0)) AS avg\_mark }
+
+\texttt{FROM Enrollment}
+
+\texttt{JOIN Module}
+
+\texttt{ON Enrollment.module\_id = Module.module\_id}
+
+\texttt{JOIN ModuleLecturer}
+
+\texttt{ON Module.module\_id = ModuleLecturer.module\_id}
+
+\texttt{JOIN Lecturer}
+
+\texttt{ON ModuleLecturer.lecturer\_email = Lecturer.lecturer\_email}
+
+\texttt{JOIN Room}
+
+\texttt{ON Lecturer.lecturer\_email = Room.lecturer\_email}
+
+\texttt{LEFT JOIN (}
+
+\texttt{SELECT student\_id, module\_id, SUM(coursework\_mark) AS total\_coursework\_mark}
+
+\texttt{FROM Coursework}
+
+\texttt{GROUP BY student\_id, module\_id) cw}
+
+\texttt{ON Enrollment.student\_id = cw.student\_id}
+
+\texttt{AND enrollment.module\_id = cw.module\_id}
+
+\texttt{GROUP BY Module.module\_id, leader\_name, Room.faculty) ma}
+
+\texttt{WHERE ma.avg\_mark = (}
+
+\texttt{SELECT MAX(avg\_mark)}
+
+\texttt{FROM (}
+
+\texttt{SELECT Module.module\_id, Room.faculty, AVG(Enrollment.exam\_mark + IFNULL(cw.total\_coursework\_mark, 0)) AS avg\_mark}
+
+\texttt{FROM Enrollment}
+
+\texttt{JOIN Module}
+
+\texttt{ON Enrollment.module\_id = Module.module\_id}
+
+\texttt{JOIN ModuleLecturer}
+
+\texttt{ON Module.module\_id = ModuleLecturer.module\_id}
+
+\texttt{JOIN Lecturer}
+
+\texttt{ON ModuleLecturer.lecturer\_email = Lecturer.lecturer\_email}
+
+\texttt{JOIN Room}
+
+\texttt{ON Lecturer.lecturer\_email = Room.lecturer\_email}
+
+\texttt{LEFT JOIN (}
+
+\texttt{SELECT student\_id, module\_id, SUM(coursework\_mark) AS total\_coursework\_mark}
+
+\texttt{FROM Coursework}
+
+\texttt{GROUP BY student\_id, module\_id ) cw}
+
+\texttt{ON Enrollment.student\_id = cw.student\_id}
+
+\texttt{AND Enrollment.module\_id = cw.module\_id}
+
+\texttt{GROUP BY Module.module\_id, Room.faculty) x}
+
+\texttt{WHERE x.faculty = ma.faculty}
+
+\texttt{);}
+
+\subsection*{Ex15}
+\texttt{SELECT Enrollment.module\_id, Room.building, Room.room}
+
+\texttt{FROM Enrollment}
+
+\texttt{JOIN ModuleLecturer}
+
+\texttt{ON Enrollment.module\_id = ModuleLecturer.module\_id}
+
+\texttt{JOIN Room}
+
+\texttt{ON ModuleLecturer.lecturer\_email = Room.lecturer\_email}
+
+\texttt{GROUP BY Enrollment.module\_id, Room.building, Room.room, Room.capacity} 
+
+\texttt{HAVING COUNT(DISTINCT Enrollment.student\_id) > Room.capacity;}

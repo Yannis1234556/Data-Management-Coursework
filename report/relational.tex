@@ -1,0 +1,45 @@
+\section{Relational Model}
+\subsection*{Ex4}
+\begin{itemize}
+    \item Students(student firstname, student surname, student id, student email, year, address, contact number, module id, module name, leader, lecturer1, lecturer2, exam mark, coursework1, coursework2, coursework3)
+    \item Faculty(faculty, building, room, capacity, lecturer\_email, lecturer\_firstname, lecturer\_surname)
+\end{itemize}
+
+\subsection*{Ex5}
+The minimal Functional Dependencies are:
+\begin{itemize}
+    \item Students - Relation 1:
+    \begin{itemize}
+        \item $\text{student id} \to \text{student firstname}$
+        \item $\text{student id} \to \text{student surname}$
+        \item $\text{student id} \to \text{student email}$
+        \item $\text{student id} \to \text{year}$
+        \item $\text{student id} \to \text{address}$
+        \item $\text{student id} \to \text{contact number}$
+        \item $\text{module id} \to \text{module name}$
+        \item $\text{module id} \to \text{leader}$
+        \item $\text{module id} \to \text{lecturer1}$
+        \item $\text{module id} \to \text{lecturer2}$
+        \item $\text{student id, module id} \to \text{exam mark}$
+        \item $\text{student id, module id} \to \text{coursework1}$
+        \item $\text{student id, module id} \to \text{coursework2}$
+        \item $\text{student id, module id} \to \text{coursework3}$
+    \end{itemize}
+\end{itemize}
+\begin{itemize}
+    \item Faculty - Relation 2:
+    \begin{itemize}
+        \item $\text{lecturer\_email} \to \text{lecturer\_firstname}$
+        \item $\text{lecturer\_email} \to \text{lecturer\_surname}$
+        \item $\text{building, room} \to \text{capacity}$
+        \item $\text{building, room} \to \text{faculty}$
+    \end{itemize}
+\end{itemize}
+
+\subsection*{Ex6}
+The Keys are:
+\begin{itemize}
+    \item Students – Relation 1: \underline{student id, module id}
+    \item Faculty – Relation 2: \underline{building, room, lecturer\_email}
+\end{itemize}
+Both relations require composite keys, {student id, module id} and {building, room, lecturer\_email} were chosen to be the most suitable primary keys for Relation 1 and Relation 2, respectively, because with the details of keys underlined above we will be able to uniquely identify every single record within each relation, making sure that there were no duplications. No single key can uniquely identify all records in the relation, so it is necessary to have more than one key to act as the primary key. 
